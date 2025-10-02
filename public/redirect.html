@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirection...</title>
+  <script>
+    // Cette page sert de pont pour la redirection
+    function redirect() {
+      // Récupérer le paramètre 'to' de l'URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const to = urlParams.get('to');
+      
+      if (to) {
+        console.log('Redirection vers:', to);
+        window.location.href = to;
+      } else {
+        // Si pas de destination, rediriger vers la page d'accueil
+        window.location.href = '/';
+      }
+    }
+    
+    // Rediriger après un court délai
+    window.onload = function() {
+      setTimeout(redirect, 100);
+    };
+  </script>
+</head>
+<body>
+  <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <p>Redirection en cours...</p>
+  </div>
+</body>
+</html>
